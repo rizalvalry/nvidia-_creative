@@ -47,6 +47,7 @@ Kurasi repository, tool, dan platform kreatif untuk memaksimalkan **NVIDIA GeFor
   Eksplorasi demo dan model kreatif terbaru sebelum dijalankan secara lokal.
 - **NVIDIA Developer / NIM & TensorRT** — `https://build.nvidia.com`
   Portal resmi NVIDIA untuk pengujian model serta optimasi inferensi **TensorRT / FP8** pada arsitektur Ada Lovelace.
+
 ## 5. NVIDIA Playground (ROG Ally + eGPU)
 DLSS override dan Frame Generation, RTX HDR, Instant Replay, NVIDIA Broadcast, RTX Video Super Resolution, ChatRTX, RTX Remix, Sunshine + Moonlight, OBS NVENC AV1, dan NVIDIA Warp. Detail dan syarat ada di [`docs/rog-ally-playground.md`](docs/rog-ally-playground.md).
 
