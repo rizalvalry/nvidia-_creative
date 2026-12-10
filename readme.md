@@ -12,6 +12,7 @@ Kurasi repository, tool, dan platform kreatif untuk memaksimalkan **NVIDIA GeFor
 | [`docs/sdlc.md`](docs/sdlc.md) | Alur SDLC per tool, konvensi folder, environment, dan commit |
 | [`docs/test-plan.md`](docs/test-plan.md) | Prasyarat install, budget VRAM, test case, format laporan |
 | [`docs/rog-ally-playground.md`](docs/rog-ally-playground.md) | Fitur NVIDIA untuk hiburan dan eksperimen di ROG Ally |
+| [`docs/local-llm-playground.md`](docs/local-llm-playground.md) | Qwen4-35B-A3B lokal di 8 GB VRAM, agent yang menulis game saat dimainkan |
 | [`scripts/check-env.ps1`](scripts/check-env.ps1) | Cek baseline GPU, driver, Python, Git, RAM, disk |
 
 ## 1. Generative Art & Node-Based Visual Studio
@@ -49,7 +50,7 @@ Kurasi repository, tool, dan platform kreatif untuk memaksimalkan **NVIDIA GeFor
   Portal resmi NVIDIA untuk pengujian model serta optimasi inferensi **TensorRT / FP8** pada arsitektur Ada Lovelace.
 
 ## 5. NVIDIA Playground (ROG Ally + eGPU)
-DLSS override dan Frame Generation, RTX HDR, Instant Replay, NVIDIA Broadcast, RTX Video Super Resolution, ChatRTX, RTX Remix, Sunshine + Moonlight, OBS NVENC AV1, dan NVIDIA Warp. Detail dan syarat ada di [`docs/rog-ally-playground.md`](docs/rog-ally-playground.md).
+DLSS override dan Frame Generation, RTX HDR, Instant Replay, NVIDIA Broadcast, RTX Video Super Resolution, ChatRTX, RTX Remix, Sunshine + Moonlight, OBS NVENC AV1, NVIDIA Warp, dan local LLM Qwen4-35B-A3B. Detail dan syarat ada di [`docs/rog-ally-playground.md`](docs/rog-ally-playground.md).
 
 ## Hasil ukur
 Belum ada. Tabel VRAM, waktu proses, dan FPS diisi dari `reports/` setelah phase P6 selesai (task `P7-01`).

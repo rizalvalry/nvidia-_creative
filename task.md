@@ -101,6 +101,20 @@ Detail, prasyarat, dan alasan tiap item ada di `docs/rog-ally-playground.md`.
 | P5-09 | NVIDIA Warp: simulasi fisika Python di GPU (kain, partikel, fluida) | Could | 3 | P1-02 | Contoh `warp/examples` jalan dan output USD terbuka di Blender | `reports/P5-09/` | Todo |
 | P5-10 | Webcam toy: StreamDiffusion + NVIDIA Broadcast virtual camera ke OBS | Could | 3 | P2-05, P5-03 | Efek AI real-time tampil di OBS | Screen recording | Todo |
 
+### P5 lanjutan: local LLM Qwen4-35B-A3B (Epic E5)
+
+Detail, budget memori, dan sumber ada di `docs/local-llm-playground.md`. Syarat: RAM + VRAM gabungan minimal sekitar 24 GB; ROG Ally X (24 GB RAM) jauh lebih nyaman daripada Ally 16 GB.
+
+| ID | Task | Prioritas | SP | Depends | Acceptance | Output | Status |
+|----|------|-----------|----|---------|------------|--------|--------|
+| P5-11 | Install llama.cpp build CUDA dan LM Studio; uji model kecil yang muat penuh di 8 GB sebagai baseline | Should | 2 | P1-01 | `llama-server` menjawab di `http://127.0.0.1:8080`; tok/s baseline tercatat | `reports/P5-11/metrics.md` | Todo |
+| P5-12 | Jalankan Qwen4-35B-A3B GGUF (IQ3 untuk RAM 16 GB, UD-IQ4_XS untuk RAM 24 GB) dengan `--n-cpu-moe`, tuning sampai VRAM hampir penuh | Should | 3 | P5-11, P0-01 | Model menjawab tanpa OOM; tok/s, VRAM puncak, RAM puncak tercatat | `reports/P5-12/metrics.md` | Todo |
+| P5-13 | Uji klaim Atomic.Chat (3x lebih cepat dari llama.cpp di 8 GB) dengan prompt yang sama | Could | 2 | P5-12 | Tabel tok/s Atomic.Chat vs llama.cpp vs LM Studio | `reports/P5-13/compare.md` | Todo |
+| P5-14 | Asisten coding offline: sambungkan `llama-server` ke VS Code (Continue atau Cline) | Could | 2 | P5-12 | Satu tugas coding kecil selesai lewat model lokal | Screenshot | Todo |
+| P5-15 | Game yang ditulis ulang saat dimainkan: harness agent menulis `game.html`, browser hot-reload saat file berubah | Could | 5 | P5-12 | Game berubah sesuai perintah chat tanpa restart manual | Screen recording | Todo |
+| P5-16 | Kirim screenshot game ke model (input multimodal) supaya agent bisa memperbaiki bug visual | Could | 3 | P5-15 | Agent memperbaiki satu bug visual dari screenshot | `reports/P5-16/` | Todo |
+| P5-17 | Boot LLM bare-metal tanpa OS dan driver (ide dari post Alexey Fateev) | Won't | - | - | Tidak berlaku: butuh RTX 3090 24 GB (SM86), sedangkan RTX 4060 adalah SM89 8 GB | - | Won't |
+
 ## P6 Integrasi dan pengujian
 
 | ID | Task | Prioritas | SP | Depends | Acceptance | Output | Status |
@@ -132,4 +146,5 @@ Detail, prasyarat, dan alasan tiap item ada di `docs/rog-ally-playground.md`.
 | RAM ROG Ally 16 GB (Ally X 24 GB) dipakai bersama sistem | Offload lambat atau crash | Tutup aplikasi lain, set pagefile minimal 32 GB di drive data |
 | Bandwidth link eGPU terbatas | Loading model lebih lambat dari desktop | Ukur di P0-04, simpan model di SSD internal |
 | Konflik versi PyTorch dan CUDA antar tool | Tool rusak setelah install tool lain | Satu venv per tool (P1-05), Stability Matrix untuk tool yang didukung |
+| RAM ROG Ally 16 GB terlalu kecil untuk Qwen4-35B-A3B Q4 (21-25 GB gabungan) | Swap ke disk, sangat lambat | Pakai quant 3-bit dan context kecil, atau pakai ROG Ally X 24 GB |
 | Lisensi model (contoh FLUX.1 dev non-commercial) | Masalah hukum kalau dipakai komersial | Catat lisensi tiap model di `reports/<ID>/` |
