@@ -1,0 +1,17 @@
+# Model weights and large outputs stay on the data drive, never in Git
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.engine
+*.plan
+*.mp4
+*.mov
+.venv/
+venv/
+__pycache__/
+models/
+outputs/
